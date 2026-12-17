@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Quiz System — Learn. Create. Challenge Yourself.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. AUTHENTICATION / FIRST PAGE (Login & Sign Up)
+       ======================================================================== -->
+  <section id="auth-view" class="auth-page">
+    <div class="auth-container">
+      <!-- Left Showcase Panel -->
+      <div class="auth-brand-panel">
+        <div class="auth-brand-header">
+          <div class="auth-logo-badge">
+            <span id="auth-brand-logo-slot"></span>
+            <span>AI Quiz System</span>
+          </div>
+          <div class="auth-mascot-showcase" data-icon="mascot"></div>
+          <h1 class="auth-app-title">AI Quiz System</h1>
+          <p class="auth-tagline">“Learn. Create. Challenge Yourself.”</p>
+          <p class="auth-description">
+            Experience a cozy, interactive way to learn! Design custom assessments, generate complete quizzes on any topic in seconds with AI, and track your mastery with instant explanations.
+          </p>
+        </div>
+
+        <div class="auth-feature-pills">
+          <div class="auth-pill">
+            <div class="auth-pill-icon" data-icon="sparkles"></div>
+            <div>
+              <strong>AI-Powered Quiz Generation</strong>
+              <div style="font-size: 0.79rem; opacity: 0.82;">Instant questions, options, correct answers & explanations</div>
+            </div>
+          </div>
+          <div class="auth-pill">
+            <div class="auth-pill-icon" data-icon="plusCircle"></div>
+            <div>
+              <strong>Custom Quiz Studio & Live Preview</strong>
+              <div style="font-size: 0.79rem; opacity: 0.82;">Build, preview, edit, and publish multi-topic quizzes</div>
+            </div>
+          </div>
+          <div class="auth-pill">
+            <div class="auth-pill-icon" data-icon="trophy"></div>
+            <div>
+              <strong>Real-Time Scoring & Analytics</strong>
+              <div style="font-size: 0.79rem; opacity: 0.82;">Timed challenges, detailed scorecards & full attempt history</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Form Panel -->
+      <div class="auth-form-panel">
+        <div class="auth-mobile-header">
+          <div style="display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem;">
+            <span data-icon="logo"></span>
+            <strong style="font-size: 1.35rem;">AI Quiz System</strong>
+          </div>
+          <p style="color: var(--brand-purple); font-weight: 600; font-size: 0.92rem;">“Learn. Create. Challenge Yourself.”</p>
+        </div>
+
+        <!-- Mode Switcher Tabs -->
+        <div class="auth-tabs" role="tablist">
+          <button type="button" id="tab-login-btn" class="auth-tab-btn active" role="tab" aria-selected="true">
+            Login
+          </button>
+          <button type="button" id="tab-signup-btn" class="auth-tab-btn" role="tab" aria-selected="false">
+            Sign Up
+          </button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="login-form" novalidate>
+          <h2 class="auth-form-heading">Welcome Back</h2>
+          <p class="auth-form-sub">Log in to access your AI Quiz System dashboard.</p>
+
+          <div class="form-group">
+            <label class="form-label" for="login-email">Email ID</label>
+            <input
+              type="email"
+              id="login-email"
+              class="form-input"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            />
+            <div id="login-email-error" class="field-error hidden"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="login-password">Password</label>
+            <div class="input-wrapper password-input-wrapper">
+              <input
+                type="password"
+                id="login-password"
+                class="form-input"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                class="password-toggle-btn"
+                data-toggle-password="login-password"
+                aria-label="Show or hide password"
+                title="Show / Hide Password"
+              ></button>
+            </div>
+            <div id="login-password-error" class="field-error hidden"></div>
+          </div>
+
+          <div class="auth-row-between">
+            <label style="display: inline-flex; align-items: center; gap: 0.4rem; color: var(--text-secondary); cursor: pointer;">
+              <input type="checkbox" checked style="accent-color: var(--brand-primary);" />
+              <span>Keep me signed in</span>
+            </label>
+            <button type="button" id="forgot-password-link" class="link-btn">
+              Forgot Password?
+            </button>
+          </div>
+
+          <button type="submit" id="login-submit-btn" class="btn btn-primary btn-lg btn-block">
+            Login
+          </button>
+
+          <p class="auth-switch-prompt">
+            Don't have an account?
+            <button type="button" id="switch-to-signup-link" class="link-btn">Create Account</button>
+          </p>
+
+          <div class="auth-demo-box">
+            <span>Want to explore immediately?</span>
+            <button type="button" id="demo-login-btn" class="btn btn-secondary btn-sm">
+              <span data-icon="sparkles"></span> Try Demo Account
+            </button>
+          </div>
+        </form>
+
+        <!-- SIGN UP FORM -->
+        <form id="signup-form" class="hidden" novalidate>
+          <h2 class="auth-form-heading">Create Your Account</h2>
+          <p class="auth-form-sub">Join AI Quiz System — “Learn. Create. Challenge Yourself.”</p>
+
+          <div class="form-group">
+            <label class="form-label" for="signup-name">Full Name</label>
+            <input
+              type="text"
+              id="signup-name"
+              class="form-input"
+              placeholder="e.g., Jordan Taylor"
+              autocomplete="name"
+              required
+            />
+            <div id="signup-name-error" class="field-error hidden"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="signup-email">Email ID</label>
+            <input
+              type="email"
+              id="signup-email"
+              class="form-input"
+              placeholder="jordan@example.com"
+              autocomplete="email"
+              required
+            />
+            <div id="signup-email-error" class="field-error hidden"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="signup-password">Password</label>
+            <div class="input-wrapper password-input-wrapper">
+              <input
+                type="password"
+                id="signup-password"
+                class="form-input"
+                placeholder="At least 6 characters"
+                autocomplete="new-password"
+                required
+              />
+              <button
+                type="button"
+                class="password-toggle-btn"
+                data-toggle-password="signup-password"
+                aria-label="Show or hide password"
+                title="Show / Hide Password"
+              ></button>
+            </div>
+            <div id="signup-password-error" class="field-error hidden"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="signup-confirm">Confirm Password</label>
+            <div class="input-wrapper password-input-wrapper">
+              <input
+                type="password"
+                id="signup-confirm"
+                class="form-input"
+                placeholder="Re-enter your password"
+                autocomplete="new-password"
+                required
+              />
+              <button
+                type="button"
+                class="password-toggle-btn"
+                data-toggle-password="signup-confirm"
+                aria-label="Show or hide confirm password"
+                title="Show / Hide Password"
+              ></button>
+            </div>
+            <div id="signup-confirm-error" class="field-error hidden"></div>
+          </div>
+
+          <button type="submit" id="signup-submit-btn" class="btn btn-primary btn-lg btn-block">
+            Create Account
+          </button>
+
+          <p class="auth-switch-prompt">
+            Already have an account?
+            <button type="button" id="switch-to-login-link" class="link-btn">Login</button>
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       AUTHENTICATED APPLICATION SHELL
+       ======================================================================== -->
+  <div id="app-shell" class="hidden">
+    <!-- 3. NAVIGATION BAR -->
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a class="nav-brand" id="nav-logo-home" role="button" tabindex="0">
+          <span data-icon="logo"></span>
+          <span class="nav-brand-text">AI Quiz System</span>
+        </a>
+
+        <button type="button" id="mobile-menu-btn" class="nav-mobile-toggle" aria-label="Toggle Navigation">
+          <span data-icon="menu"></span>
+        </button>
+
+        <ul id="nav-links-list" class="nav-links">
+          <li>
+            <button type="button" class="nav-link active" data-nav="home">
+              <span data-icon="home"></span>
+              <span>Home</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-link" data-nav="create-quiz">
+              <span data-icon="plusCircle"></span>
+              <span>Create Quiz</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-link nav-link-ai" data-nav="ai-generator">
+              <span data-icon="sparkles"></span>
+              <span>AI Quiz Generator</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-link" data-nav="take-quiz">
+              <span data-icon="play"></span>
+              <span>Take Quiz</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-link" data-nav="my-quizzes">
+              <span data-icon="folder"></span>
+              <span>My Quizzes</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-link" data-nav="quiz-history">
+              <span data-icon="history"></span>
+              <span>Quiz History</span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="nav-actions">
+          <button type="button" id="nav-profile-btn" class="nav-profile-pill" title="View Profile">
+            <img id="nav-user-avatar" class="nav-avatar" src="" alt="Avatar" />
+            <span id="nav-user-name">User</span>
+          </button>
+          <button type="button" id="logout-btn" class="btn btn-ghost btn-sm" title="Logout">
+            <span data-icon="logout"></span>
+            <span>Logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="main-container">
+
+      <!-- ====================================================================
+           2. HOMEPAGE / DASHBOARD VIEW
+           ==================================================================== -->
+      <section id="view-home" class="view-section">
+        <!-- Top Welcome Heading & Subtitle -->
+        <div class="dashboard-welcome-header">
+          <div class="welcome-badge">
+            <span data-icon="sparkles"></span>
+            <span id="dashboard-user-greeting">Learn. Create. Challenge Yourself.</span>
+          </div>
+          <h1 class="dashboard-main-title">Welcome to AI Quiz System</h1>
+          <p class="dashboard-subtitle">Create, generate, and take quizzes with the power of AI.</p>
+        </div>
+
+        <!-- Prominent Hero Section -->
+        <div class="hero-banner">
+          <div class="hero-content">
+            <h2 class="hero-heading">Test Your Knowledge. Create Your Quiz. Let AI Do the Rest.</h2>
+            <p class="hero-lead">
+              Build custom multi-choice assessments from scratch, or let our intelligent AI engine craft tailored questions, answer options, and deep explanations on any topic in seconds.
+            </p>
+            <div class="hero-cta-group">
+              <button type="button" class="btn btn-lg btn-hero-white" data-goto="create-quiz">
+                <span data-icon="plusCircle"></span>
+                <span>Create Your Own Quiz</span>
+              </button>
+              <button type="button" class="btn btn-lg btn-hero-ai" data-goto="ai-generator">
+                <span data-icon="sparkles"></span>
+                <span>Generate Quiz with AI</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-right-cluster">
+            <div class="hero-mascot-box" data-icon="mascot"></div>
+            <div class="hero-Stats-card">
+              <div class="hero-stat-item">
+                <div id="stat-quizzes-created" class="hero-stat-value">0</div>
+                <div class="hero-stat-label">My Quizzes</div>
+              </div>
+              <div class="hero-stat-item">
+                <div id="stat-ai-generated" class="hero-stat-value">0</div>
+                <div class="hero-stat-label">AI Generated</div>
+              </div>
+              <div class="hero-stat-item">
+                <div id="stat-attempts-count" class="hero-stat-value">0</div>
+                <div class="hero-stat-label">Quizzes Taken</div>
+              </div>
+              <div class="hero-stat-item">
+                <div id="stat-avg-score" class="hero-stat-value">0%</div>
+                <div class="hero-stat-label">Average Score</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Core Feature Cards -->
+        <div class="section-heading-row">
+          <h3 class="section-title">Explore Core Features</h3>
+        </div>
+
+        <div class="feature-cards-grid">
+          <div class="feature-card" data-goto="create-quiz" role="button" tabindex="0">
+            <div>
+              <div class="feature-icon-box icon-pink" data-icon="plusCircle"></div>
+              <h4 class="feature-card-title">Create Your Own Quiz</h4>
+              <p class="feature-card-desc">
+                Manually design quizzes with custom titles, subjects, multiple-choice options, correct answers, and live preview before publishing.
+              </p>
+            </div>
+            <span class="feature-card-cta">
+              <span>Start Creating</span>
+              <span data-icon="arrowRight"></span>
+            </span>
+          </div>
+
+          <div class="feature-card" data-goto="ai-generator" role="button" tabindex="0">
+            <div>
+              <div class="feature-icon-box icon-purple" data-icon="sparkles"></div>
+              <h4 class="feature-card-title">AI Quiz Generator</h4>
+              <p class="feature-card-desc">
+                Enter any topic, subject, difficulty, and question count to automatically generate questions, answers, and detailed explanations.
+              </p>
+            </div>
+            <span class="feature-card-cta" style="color: var(--brand-purple);">
+              <span>Generate with AI</span>
+              <span data-icon="arrowRight"></span>
+            </span>
+          </div>
+
+          <div class="feature-card" data-goto="take-quiz" role="button" tabindex="0">
+            <div>
+              <div class="feature-icon-box icon-cyan" data-icon="play"></div>
+              <h4 class="feature-card-title">Take a Quiz</h4>
+              <p class="feature-card-desc">
+                Attempt interactive quizzes with a question-by-question interface, optional countdown timer, progress bar, and instant grading.
+              </p>
+            </div>
+            <span class="feature-card-cta" style="color: var(--brand-cyan-dark);">
+              <span>Browse & Play</span>
+              <span data-icon="arrowRight"></span>
+            </span>
+          </div>
+
+          <div class="feature-card" data-goto="my-quizzes" role="button" tabindex="0">
+            <div>
+              <div class="feature-icon-box icon-green" data-icon="folder"></div>
+              <h4 class="feature-card-title">My Quizzes</h4>
+              <p class="feature-card-desc">
+                Manage all quizzes you have created or generated. View details, start a session, edit questions, or delete quizzes anytime.
+              </p>
+            </div>
+            <span class="feature-card-cta" style="color: var(--success);">
+              <span>Manage Library</span>
+              <span data-icon="arrowRight"></span>
+            </span>
+          </div>
+
+          <div class="feature-card" data-goto="quiz-history" role="button" tabindex="0">
+            <div>
+              <div class="feature-icon-box icon-amber" data-icon="history"></div>
+              <h4 class="feature-card-title">Quiz History</h4>
+              <p class="feature-card-desc">
+                Track your completed quiz attempts, scores, percentages, completion times, and review full question-by-question explanations.
+              </p>
+            </div>
+            <span class="feature-card-cta" style="color: #d97706;">
+              <span>View Past Results</span>
+              <span data-icon="arrowRight"></span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           CREATE YOUR OWN QUIZ (AND EDIT QUIZ) VIEW
+           ==================================================================== -->
+      <section id="view-create-quiz" class="view-section hidden">
+        <div class="page-header-card">
+          <div>
+            <h2 id="builder-page-title" class="page-header-title">Create Your Own Quiz</h2>
+            <p id="builder-page-sub" class="page-header-sub">
+              Design your custom quiz, add questions and multiple-choice options, preview, and save to your library.
+            </p>
+          </div>
+          <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+            <button type="button" id="builder-reset-btn" class="btn btn-ghost btn-sm">
+              Reset Form
+            </button>
+            <button type="button" id="builder-preview-btn" class="btn btn-secondary">
+              <span data-icon="eye"></span>
+              <span>Preview Quiz</span>
+            </button>
+            <button type="button" id="builder-save-btn" class="btn btn-primary">
+              <span data-icon="checkCircle"></span>
+              <span id="builder-save-btn-text">Save Quiz</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quiz Metadata Panel -->
+        <div class="card-panel">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="quiz-title-input">Quiz Title *</label>
+              <input
+                type="text"
+                id="quiz-title-input"
+                class="form-input"
+                placeholder="e.g., Mastering Python Data Structures"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="quiz-subject-select">Subject / Category *</label>
+              <select id="quiz-subject-select" class="form-select">
+                <option value="Artificial Intelligence">Artificial Intelligence</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Science">Science</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="History">History</option>
+                <option value="Literature">Literature</option>
+                <option value="Business & Economics">Business & Economics</option>
+                <option value="General Knowledge">General Knowledge</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label class="form-label" for="quiz-difficulty-select">Difficulty Level</label>
+              <select id="quiz-difficulty-select" class="form-select">
+                <option value="Easy">Easy</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="quiz-timer-select">Recommended Timer</label>
+              <select id="quiz-timer-select" class="form-select">
+                <option value="180">3 Minutes</option>
+                <option value="300" selected>5 Minutes</option>
+                <option value="600">10 Minutes</option>
+                <option value="900">15 Minutes</option>
+                <option value="1800">30 Minutes</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="quiz-topic-input">Specific Topic (Optional)</label>
+              <input
+                type="text"
+                id="quiz-topic-input"
+                class="form-input"
+                placeholder="e.g., Lists, Dictionaries & Sets"
+              />
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="quiz-desc-input">Quiz Description (Optional)</label>
+            <input
+              type="text"
+              id="quiz-desc-input"
+              class="form-input"
+              placeholder="Brief summary of what learners will be tested on..."
+            />
+          </div>
+        </div>
+
+        <!-- Dynamic Questions List -->
+        <div class="section-heading-row">
+          <h3 class="section-title">
+            Questions (<span id="builder-question-count">1</span>)
+          </h3>
+          <button type="button" id="builder-add-question-btn" class="btn btn-secondary">
+            <span data-icon="plusCircle"></span>
+            <span>Add Another Question</span>
+          </button>
+        </div>
+
+        <div id="builder-questions-container"></div>
+
+        <!-- Bottom Action Bar -->
+        <div class="card-panel" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+          <button type="button" id="builder-add-question-bottom-btn" class="btn btn-secondary">
+            <span data-icon="plusCircle"></span>
+            <span>+ Add Question</span>
+          </button>
+
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <button type="button" id="builder-preview-bottom-btn" class="btn btn-secondary">
+              <span data-icon="eye"></span>
+              <span>Preview Before Publishing</span>
+            </button>
+            <button type="button" id="builder-save-bottom-btn" class="btn btn-primary">
+              <span data-icon="checkCircle"></span>
+              <span>Save Quiz</span>
+            </button>
+            <button type="button" id="builder-save-and-start-btn" class="btn btn-accent-cyan">
+              <span data-icon="play"></span>
+              <span>Save & Take Quiz Now</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           AI QUIZ GENERATOR VIEW
+           ==================================================================== -->
+      <section id="view-ai-generator" class="view-section hidden">
+        <div class="page-header-card">
+          <div>
+            <div class="welcome-badge" style="margin-bottom: 0.4rem;">
+              <span data-icon="sparkles"></span>
+              <span>AI-Powered Assessment Synthesis</span>
+            </div>
+            <h2 class="page-header-title">AI Quiz Generator</h2>
+            <p class="page-header-sub">
+              Enter any topic and customize your parameters. Our AI will generate questions, options, correct answers, and explanations automatically.
+            </p>
+          </div>
+        </div>
+
+        <!-- AI Generator Configuration Form -->
+        <div class="card-panel">
+          <form id="ai-generator-form" novalidate>
+            <div class="form-grid-2">
+              <div class="form-group" style="margin-bottom: 0.5rem;">
+                <label class="form-label" for="ai-topic-input">Topic *</label>
+                <input
+                  type="text"
+                  id="ai-topic-input"
+                  class="form-input"
+                  placeholder="e.g., Deep Learning & Transformers, Photosynthesis, World War II..."
+                  required
+                />
+              </div>
+
+              <div class="form-group" style="margin-bottom: 0.5rem;">
+                <label class="form-label" for="ai-subject-select">Subject</label>
+                <select id="ai-subject-select" class="form-select">
+                  <option value="Artificial Intelligence">Artificial Intelligence</option>
+                  <option value="Computer Science">Computer Science</option>
+                  <option value="Science">Science</option>
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="History">History</option>
+                  <option value="Literature">Literature</option>
+                  <option value="Business & Economics">Business & Economics</option>
+                  <option value="General Knowledge">General Knowledge</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="topic-chips" style="margin-bottom: 1.25rem;">
+              <button type="button" class="topic-chip" data-sample-topic="Neural Networks & LLMs" data-sample-subject="Artificial Intelligence">Neural Networks & LLMs</button>
+              <button type="button" class="topic-chip" data-sample-topic="JavaScript & Web Architecture" data-sample-subject="Computer Science">JavaScript & Web</button>
+              <button type="button" class="topic-chip" data-sample-topic="Photosynthesis & Cell Biology" data-sample-subject="Science">Cell Biology</button>
+              <button type="button" class="topic-chip" data-sample-topic="Quantum Physics & Relativity" data-sample-subject="Science">Quantum Physics</button>
+              <button type="button" class="topic-chip" data-sample-topic="Calculus & Linear Algebra" data-sample-subject="Mathematics">Linear Algebra</button>
+              <button type="button" class="topic-chip" data-sample-topic="World War II & Modern History" data-sample-subject="History">World War II</button>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label class="form-label" for="ai-difficulty-select">Difficulty Level</label>
+                <select id="ai-difficulty-select" class="form-select">
+                  <option value="Easy">Easy</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="Hard">Hard</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="ai-count-select">Number of Questions</label>
+                <select id="ai-count-select" class="form-select">
+                  <option value="3">3 Questions (Quick Check)</option>
+                  <option value="5" selected>5 Questions (Standard)</option>
+                  <option value="8">8 Questions (Comprehensive)</option>
+                  <option value="10">10 Questions (Deep Dive)</option>
+                  <option value="15">15 Questions (Full Exam)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="ai-type-select">Question Type</label>
+                <select id="ai-type-select" class="form-select">
+                  <option value="Multiple Choice" selected>Multiple Choice</option>
+                  <option value="True/False">True / False</option>
+                  <option value="Mixed">Mixed (Multiple Choice & True/False)</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; margin-top: 0.5rem;">
+              <button type="submit" id="ai-generate-btn" class="btn btn-primary btn-lg">
+                <span data-icon="sparkles"></span>
+                <span>Generate Complete Quiz with AI</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- AI Loading Progress Box -->
+        <div id="ai-loading-state" class="ai-generating-box hidden">
+          <div class="ai-spinner"></div>
+          <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.35rem;">
+            AI is Synthesizing Your Quiz...
+          </h3>
+          <p id="ai-loading-step-text" style="color: var(--text-secondary); font-size: 0.95rem;">
+            Analyzing topic concepts, crafting distractors, and writing detailed explanations...
+          </p>
+        </div>
+
+        <!-- AI Generated Quiz Ready Card -->
+        <div id="ai-result-workspace" class="hidden">
+          <div class="page-header-card" style="background: var(--gradient-soft); border-color: rgba(124, 58, 237, 0.3);">
+            <div>
+              <span class="badge badge-ai" style="margin-bottom: 0.4rem;">
+                <span data-icon="sparkles"></span> AI Quiz Generated Successfully
+              </span>
+              <h3 id="ai-review-heading" class="page-header-title" style="font-size: 1.35rem;">Generated Quiz</h3>
+              <p id="ai-review-sub" class="page-header-sub">
+                Your AI quiz is ready! Start taking the quiz right away or save it to your library.
+              </p>
+            </div>
+            <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+              <button type="button" id="ai-open-in-full-editor-btn" class="btn btn-secondary">
+                <span data-icon="edit"></span>
+                <span>Edit in Quiz Builder</span>
+              </button>
+              <button type="button" id="ai-save-quiz-btn" class="btn btn-primary">
+                <span data-icon="checkCircle"></span>
+                <span>Save to My Quizzes</span>
+              </button>
+              <button type="button" id="ai-save-and-start-btn" class="btn btn-accent-cyan">
+                <span data-icon="play"></span>
+                <span>Save & Start Quiz</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TAKE A QUIZ (BROWSER + ACTIVE QUIZ PLAYER) VIEW
+           ==================================================================== -->
+      <section id="view-take-quiz" class="view-section hidden">
+        <!-- Sub-view A: Quiz Catalog / Selection -->
+        <div id="take-quiz-catalog">
+          <div class="page-header-card">
+            <div>
+              <h2 class="page-header-title">Take a Quiz</h2>
+              <p class="page-header-sub">
+                Choose from your created quizzes, AI-generated assessments, or featured topic challenges.
+              </p>
+            </div>
+
+            <!-- Timer Option Selector -->
+            <div style="display: flex; align-items: center; gap: 0.75rem; background: var(--bg-subtle); padding: 0.55rem 0.95rem; border-radius: var(--radius-md);">
+              <span data-icon="clock" style="color: var(--brand-primary);"></span>
+              <label for="take-quiz-timer-mode" style="font-size: 0.86rem; font-weight: 700;">Timer Mode:</label>
+              <select id="take-quiz-timer-mode" class="form-select" style="width: auto; padding: 0.35rem 0.7rem; font-size: 0.86rem;">
+                <option value="quiz_default" selected>Countdown Timer (Recommended)</option>
+                <option value="180">Fast Blitz (3 Mins)</option>
+                <option value="600">Extended (10 Mins)</option>
+                <option value="untimed">Untimed / Practice Mode</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Filter & Search Bar -->
+          <div class="card-panel" style="padding: 1.15rem 1.5rem;">
+            <div class="form-grid-3">
+              <div class="input-wrapper">
+                <input
+                  type="text"
+                  id="catalog-search-input"
+                  class="form-input"
+                  placeholder="Search quizzes by title or topic..."
+                />
+              </div>
+              <div>
+                <select id="catalog-subject-filter" class="form-select">
+                  <option value="ALL">All Subjects</option>
+                  <option value="Artificial Intelligence">Artificial Intelligence</option>
+                  <option value="Computer Science">Computer Science</option>
+                  <option value="Science">Science</option>
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="History">History</option>
+                  <option value="Literature">Literature</option>
+                  <option value="Business & Economics">Business & Economics</option>
+                  <option value="General Knowledge">General Knowledge</option>
+                </select>
+              </div>
+              <div>
+                <select id="catalog-difficulty-filter" class="form-select">
+                  <option value="ALL">All Difficulties</option>
+                  <option value="Easy">Easy</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Hard">Hard</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div id="catalog-quizzes-grid" class="quiz-grid"></div>
+        </div>
+
+        <!-- Sub-view B: Active Question-by-Question Quiz Player -->
+        <div id="active-quiz-player" class="hidden">
+          <div class="quiz-player-topbar">
+            <div style="flex: 1; min-width: 240px;">
+              <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+                <span id="player-subject-badge" class="badge badge-subject">Subject</span>
+                <span id="player-difficulty-badge" class="badge badge-medium">Medium</span>
+                <h3 id="player-quiz-title" style="font-size: 1.15rem; font-weight: 800;">Quiz Title</h3>
+              </div>
+              <div class="progress-bar-track">
+                <div id="player-progress-bar" class="progress-bar-fill" style="width: 10%;"></div>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 0.9rem;">
+              <div id="player-timer-badge" class="timer-pill">
+                <span data-icon="clock"></span>
+                <span id="player-timer-text">05:00</span>
+              </div>
+              <button type="button" id="player-quit-btn" class="btn btn-ghost btn-sm">
+                Exit Quiz
+              </button>
+            </div>
+          </div>
+
+          <div class="quiz-player-layout">
+            <!-- Left: Active Question Stage -->
+            <div class="question-stage-card">
+              <div id="player-question-counter" class="question-stage-counter">
+                Question 1 of 5
+              </div>
+              <h2 id="player-question-text" class="question-stage-text">
+                Question text loads here...
+              </h2>
+
+              <div id="player-options-list" class="answer-choices-list"></div>
+
+              <div class="quiz-player-footer">
+                <button type="button" id="player-prev-btn" class="btn btn-secondary">
+                  <span data-icon="arrowLeft"></span>
+                  <span>Previous</span>
+                </button>
+
+                <div style="display: flex; gap: 0.75rem;">
+                  <button type="button" id="player-next-btn" class="btn btn-primary">
+                    <span>Next Question</span>
+                    <span data-icon="arrowRight"></span>
+                  </button>
+                  <button type="button" id="player-submit-btn" class="btn btn-accent-cyan">
+                    <span data-icon="checkCircle"></span>
+                    <span>Submit Quiz</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Question Navigator & Progress Summary -->
+            <aside class="question-palette-card">
+              <h4 style="font-size: 0.95rem; font-weight: 700;">Question Navigator</h4>
+              <p id="player-answered-summary" style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.2rem;">
+                0 of 5 answered
+              </p>
+
+              <div id="player-palette-grid" class="palette-grid"></div>
+
+              <div style="font-size: 0.78rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 1.2rem;">
+                <div><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--brand-purple);margin-right:6px;"></span>Current Question</div>
+                <div><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--bg-accent-soft);border:1px solid var(--brand-primary);margin-right:6px;"></span>Answered</div>
+                <div><span style="display:inline-block;width:10px;height:10px;border-radius:3px;border:1px solid var(--border-color);margin-right:6px;"></span>Not Answered Yet</div>
+              </div>
+
+              <button type="button" id="player-sidebar-submit-btn" class="btn btn-primary btn-block">
+                Submit Quiz
+              </button>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           QUIZ RESULTS PAGE VIEW
+           ==================================================================== -->
+      <section id="view-quiz-results" class="view-section hidden">
+        <div class="results-summary-card">
+          <div class="score-radial-circle">
+            <div id="result-percentage-val" class="score-radial-pct">0%</div>
+            <div class="score-radial-label">Accuracy</div>
+          </div>
+
+          <div>
+            <span id="result-badge-grade" class="badge badge-ai" style="margin-bottom: 0.5rem;">
+              Quiz Completed
+            </span>
+            <h2 id="result-quiz-title" style="font-size: 1.85rem; font-weight: 800; margin-bottom: 0.3rem;">
+              Quiz Results
+            </h2>
+            <p id="result-subtitle-msg" style="color: var(--text-secondary); font-size: 0.96rem;">
+              Here is your complete performance breakdown and answer explanations.
+            </p>
+
+            <div class="results-metrics-grid">
+              <div class="result-metric-box">
+                <div id="result-total-score" class="result-metric-val">0 / 0</div>
+                <div class="result-metric-lbl">Total Score</div>
+              </div>
+              <div class="result-metric-box">
+                <div id="result-correct-count" class="result-metric-val" style="color: var(--success);">0</div>
+                <div class="result-metric-lbl">Correct Answers</div>
+              </div>
+              <div class="result-metric-box">
+                <div id="result-incorrect-count" class="result-metric-val" style="color: var(--danger);">0</div>
+                <div class="result-metric-lbl">Incorrect Answers</div>
+              </div>
+              <div class="result-metric-box">
+                <div id="result-time-taken" class="result-metric-val">0s</div>
+                <div class="result-metric-lbl">Time Taken</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 0.75rem; min-width: 190px;">
+            <button type="button" id="result-retry-btn" class="btn btn-hero-white btn-lg">
+              <span data-icon="refresh"></span>
+              <span>Retry Quiz</span>
+            </button>
+            <button type="button" class="btn btn-hero-ai" data-goto="take-quiz">
+              <span data-icon="play"></span>
+              <span>Take Another Quiz</span>
+            </button>
+            <button type="button" class="btn btn-secondary" data-goto="quiz-history">
+              <span>View Quiz History</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="section-heading-row">
+          <h3 class="section-title">Detailed Question-by-Question Review & Explanations</h3>
+        </div>
+
+        <div id="result-questions-breakdown"></div>
+      </section>
+
+      <!-- ====================================================================
+           MY QUIZZES VIEW
+           ==================================================================== -->
+      <section id="view-my-quizzes" class="view-section hidden">
+        <div class="page-header-card">
+          <div>
+            <h2 class="page-header-title">My Quizzes</h2>
+            <p class="page-header-sub">
+              Manage all quizzes you have manually created or generated with AI. Start, preview, edit, or delete them anytime.
+            </p>
+          </div>
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <button type="button" class="btn btn-secondary" data-goto="create-quiz">
+              <span data-icon="plusCircle"></span>
+              <span>Create Manual Quiz</span>
+            </button>
+            <button type="button" class="btn btn-primary" data-goto="ai-generator">
+              <span data-icon="sparkles"></span>
+              <span>Generate with AI</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="my-quizzes-grid" class="quiz-grid"></div>
+      </section>
+
+      <!-- ====================================================================
+           QUIZ HISTORY VIEW
+           ==================================================================== -->
+      <section id="view-quiz-history" class="view-section hidden">
+        <div class="page-header-card">
+          <div>
+            <h2 class="page-header-title">Quiz History</h2>
+            <p class="page-header-sub">
+              Review all your completed quiz attempts, scores, percentages, completion times, and detailed explanations.
+            </p>
+          </div>
+          <button type="button" class="btn btn-primary" data-goto="take-quiz">
+            <span data-icon="play"></span>
+            <span>Take a Quiz</span>
+          </button>
+        </div>
+
+        <div class="card-panel" style="padding: 0; overflow: hidden;">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Quiz Name</th>
+                  <th>Subject & Difficulty</th>
+                  <th>Score</th>
+                  <th>Percentage</th>
+                  <th>Time Taken</th>
+                  <th>Date Attempted</th>
+                  <th style="text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="quiz-history-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           5. USER PROFILE VIEW
+           ==================================================================== -->
+      <section id="view-profile" class="view-section hidden">
+        <div class="page-header-card">
+          <div>
+            <h2 class="page-header-title">User Profile & Account Settings</h2>
+            <p class="page-header-sub">
+              View and update your personal details, profile picture, security password, and account information.
+            </p>
+          </div>
+        </div>
+
+        <div class="profile-grid">
+          <!-- Left Column: Profile Card & Avatar Picker -->
+          <div class="card-panel" style="text-align: center;">
+            <div style="position: relative; display: inline-block; margin-bottom: 0.85rem;">
+              <img id="profile-avatar-preview" class="profile-avatar-large" src="" alt="User Profile Avatar" />
+              <label
+                for="profile-avatar-file"
+                style="position: absolute; bottom: 2px; right: 2px; width: 34px; height: 34px; border-radius: 50%; background: var(--brand-primary); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: var(--shadow-sm);"
+                title="Upload Custom Photo"
+              >
+                <span data-icon="camera"></span>
+              </label>
+              <input type="file" id="profile-avatar-file" accept="image/*" class="hidden" />
+            </div>
+
+            <h3 id="profile-card-name" style="font-size: 1.3rem; font-weight: 800; margin-bottom: 0.25rem;">User Name</h3>
+            <p id="profile-card-email" style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 1rem;">
+              user@example.com
+            </p>
+
+            <div style="border-top: 1px solid var(--border-color); padding-top: 1rem; margin-top: 0.5rem;">
+              <p style="font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 0.4rem;">
+                Quick Choose AI Avatar OR Upload Above
+              </p>
+              <div id="profile-avatar-presets" class="avatar-presets-row"></div>
+            </div>
+
+            <div style="border-top: 1px solid var(--border-color); padding-top: 1rem; margin-top: 1.2rem; text-align: left; font-size: 0.85rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 0.5rem;">
+              <div style="display: flex; justify-content: space-between;">
+                <span>Account Status:</span>
+                <strong style="color: var(--success);">Active Verified</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span>Member Since:</span>
+                <strong id="profile-member-since">-</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span>Quizzes Created:</span>
+                <strong id="profile-stat-created">0</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span>Quizzes Completed:</span>
+                <strong id="profile-stat-attempts">0</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span>Best Score:</span>
+                <strong id="profile-stat-best" style="color: var(--brand-primary);">0%</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Edit Profile Details + Change Password -->
+          <div>
+            <!-- Account Information Form -->
+            <div class="card-panel">
+              <h3 style="font-size: 1.18rem; font-weight: 700; margin-bottom: 1.15rem;">
+                Personal & Account Information
+              </h3>
+              <form id="profile-info-form" novalidate>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="profile-name-input">Full Name *</label>
+                    <input type="text" id="profile-name-input" class="form-input" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="profile-email-input">Email ID *</label>
+                    <input type="email" id="profile-email-input" class="form-input" required />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="profile-avatar-url-input">Profile Picture URL (or upload file on the left)</label>
+                  <input type="url" id="profile-avatar-url-input" class="form-input" placeholder="https://..." />
+                </div>
+
+                <div style="display: flex; justify-content: flex-end;">
+                  <button type="submit" class="btn btn-primary">
+                    <span data-icon="checkCircle"></span>
+                    <span>Save Profile Changes</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Security & Password Update Form -->
+            <div class="card-panel">
+              <h3 style="font-size: 1.18rem; font-weight: 700; margin-bottom: 0.35rem;">
+                Change Password
+              </h3>
+              <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1.15rem;">
+                Ensure your account uses a strong password to keep your quizzes and history secure.
+              </p>
+
+              <form id="profile-password-form" novalidate>
+                <div class="form-grid-3">
+                  <div class="form-group">
+                    <label class="form-label" for="profile-current-password">Current Password</label>
+                    <div class="input-wrapper password-input-wrapper">
+                      <input type="password" id="profile-current-password" class="form-input" placeholder="Current password" required />
+                      <button type="button" class="password-toggle-btn" data-toggle-password="profile-current-password" aria-label="Show or hide password"></button>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="profile-new-password">New Password</label>
+                    <div class="input-wrapper password-input-wrapper">
+                      <input type="password" id="profile-new-password" class="form-input" placeholder="At least 6 characters" required />
+                      <button type="button" class="password-toggle-btn" data-toggle-password="profile-new-password" aria-label="Show or hide password"></button>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="profile-confirm-password">Confirm New Password</label>
+                    <div class="input-wrapper password-input-wrapper">
+                      <input type="password" id="profile-confirm-password" class="form-input" placeholder="Repeat new password" required />
+                      <button type="button" class="password-toggle-btn" data-toggle-password="profile-confirm-password" aria-label="Show or hide password"></button>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end;">
+                  <button type="submit" class="btn btn-secondary">
+                    <span data-icon="shield"></span>
+                    <span>Update Password</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 1: FORGOT PASSWORD MODAL
+       ======================================================================== -->
+  <div id="forgot-password-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width: 460px;">
+      <div class="modal-header">
+        <h3 style="font-size: 1.18rem; font-weight: 700;">Reset Your Password</h3>
+        <button type="button" id="close-forgot-modal-btn" class="btn btn-ghost btn-sm" aria-label="Close">
+          <span data-icon="close"></span>
+        </button>
+      </div>
+      <form id="forgot-password-form" novalidate>
+        <div class="modal-body">
+          <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.1rem;">
+            Enter your registered account email address and choose a new password below.
+          </p>
+          <div class="form-group">
+            <label class="form-label" for="forgot-email-input">Registered Email ID</label>
+            <input type="email" id="forgot-email-input" class="form-input" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="forgot-new-password">New Password</label>
+            <div class="input-wrapper password-input-wrapper">
+              <input type="password" id="forgot-new-password" class="form-input" placeholder="At least 6 characters" required />
+              <button type="button" class="password-toggle-btn" data-toggle-password="forgot-new-password"></button>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="forgot-confirm-password">Confirm New Password</label>
+            <div class="input-wrapper password-input-wrapper">
+              <input type="password" id="forgot-confirm-password" class="form-input" placeholder="Confirm new password" required />
+              <button type="button" class="password-toggle-btn" data-toggle-password="forgot-confirm-password"></button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="cancel-forgot-modal-btn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Reset Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: QUIZ PREVIEW MODAL (Preview Before Publishing / Quick Inspect)
+       ======================================================================== -->
+  <div id="quiz-preview-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width: 760px;">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-subject" id="preview-modal-subject">Subject</span>
+          <span class="badge badge-medium" id="preview-modal-difficulty">Difficulty</span>
+          <h3 id="preview-modal-title" style="font-size: 1.25rem; font-weight: 800; margin-top: 0.3rem;">Quiz Preview</h3>
+        </div>
+        <button type="button" id="close-preview-modal-btn" class="btn btn-ghost btn-sm" aria-label="Close">
+          <span data-icon="close"></span>
+        </button>
+      </div>
+      <div id="preview-modal-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" id="close-preview-footer-btn" class="btn btn-secondary">Close Preview</button>
+        <button type="button" id="preview-modal-publish-btn" class="btn btn-primary">
+          <span data-icon="checkCircle"></span>
+          <span>Save & Publish Quiz</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       TOAST NOTIFICATION CONTAINER
+       ======================================================================== -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="/js/icons.js"></script>
+  <script src="/js/aiEngine.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,22 @@
+{
+  "name": "ai-quiz-system",
+  "version": "1.0.0",
+  "description": "AI Quiz System - Learn. Create. Challenge Yourself. A modern full-stack web application for creating, generating with AI, and taking interactive quizzes.",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node server/server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "keywords": [
+    "ai",
+    "quiz",
+    "education",
+    "sqlite",
+    "full-stack"
+  ],
+  "license": "MIT"
+}
+
